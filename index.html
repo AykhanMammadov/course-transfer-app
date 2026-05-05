@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Transfer App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .yes {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Current Program: Electrical and Electronics Engineering</h2>
+
+    <h3>Courses</h3>
+
+    <table id="courseTable">
+        <tr>
+            <th>Course</th>
+            <th>Passed</th>
+        </tr>
+    </table>
+
+    <label>Select Target Program:</label>
+    <select id="programSelect">
+        <option>Computer Engineering</option>
+        <option>Civil Engineering</option>
+        <option>Computer Science</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="transfer()">Transfer</button>
+
+    <h3>Equivalency Table</h3>
+
+    <table id="transferTable">
+        <tr>
+            <th>My Course</th>
+            <th>Equivalent Course</th>
+        </tr>
+    </table>
+
+<script>
+
+const courses = [
+    { name: "Physics", passed: "Yes" },
+    { name: "Modern Thought", passed: "Yes" },
+    { name: "Signals and Systems", passed: "Yes" },
+    { name: "Magnetic Waves", passed: "Yes" },
+    { name: "Linear Algebra", passed: "Yes" },
+    { name: "Statistics", passed: "Yes" },
+    { name: "Calculus", passed: "Yes" },
+    { name: "Digital Systems", passed: "Yes" },
+    { name: "Drones", passed: "Yes" },
+    { name: "Embedded Systems", passed: "Yes" },
+    { name: "Artificial Intelligence", passed: "No" },
+
+    // 5 additional courses from my program, considered passed
+    { name: "Circuit Theory", passed: "Yes" },
+    { name: "Electronics", passed: "Yes" },
+    { name: "Control Systems", passed: "Yes" },
+    { name: "Power Systems", passed: "Yes" },
+    { name: "Microprocessors", passed: "Yes" }
+];
+
+function loadTable() {
+    let table = document.getElementById("courseTable");
+
+    for (let c of courses) {
+        let row = table.insertRow();
+        row.insertCell(0).innerText = c.name;
+
+        let cell = row.insertCell(1);
+        cell.innerText = c.passed;
+
+        if (c.passed === "Yes") {
+            cell.classList.add("yes");
+        } else {
+            cell.classList.add("no");
+        }
+    }
+}
+
+function getEquivalent(course, program) {
+
+    if (program === "Computer Engineering") {
+        if (course === "Physics") return "Engineering Physics";
+        if (course === "Linear Algebra") return "Linear Algebra";
+        if (course === "Statistics") return "Probability and Statistics";
+        if (course === "Calculus") return "Calculus";
+        if (course === "Digital Systems") return "Digital Logic Design";
+        if (course === "Embedded Systems") return "Embedded Systems";
+        if (course === "Microprocessors") return "Computer Architecture";
+        if (course === "Circuit Theory") return "Electric Circuits";
+        if (course === "Electronics") return "Electronics";
+        if (course === "Control Systems") return "Control Engineering";
+        if (course === "Signals and Systems") return "Signals and Systems";
+        return "N/A";
+    }
+
+    if (program === "Civil Engineering") {
+        if (course === "Physics") return "Engineering Physics";
+        if (course === "Linear Algebra") return "Engineering Mathematics";
+        if (course === "Statistics") return "Engineering Statistics";
+        if (course === "Calculus") return "Calculus";
+        if (course === "Control Systems") return "Engineering Control Basics";
+        return "N/A";
+    }
+
+    if (program === "Computer Science") {
+        if (course === "Linear Algebra") return "Linear Algebra";
+        if (course === "Statistics") return "Probability and Statistics";
+        if (course === "Calculus") return "Calculus";
+        if (course === "Digital Systems") return "Digital Logic";
+        if (course === "Embedded Systems") return "Embedded Programming";
+        if (course === "Microprocessors") return "Computer Organization";
+        if (course === "Drones") return "Robotics Systems";
+        return "N/A";
+    }
+
+    return "N/A";
+}
+
+function transfer() {
+    let program = document.getElementById("programSelect").value;
+    let table = document.getElementById("transferTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>My Course</th>
+            <th>Equivalent Course</th>
+        </tr>
+    `;
+
+    for (let c of courses) {
+        if (c.passed !== "Yes") continue;
+
+        let row = table.insertRow();
+        row.insertCell(0).innerText = c.name;
+        row.insertCell(1).innerText = getEquivalent(c.name, program);
+    }
+}
+
+loadTable();
+
+</script>
+
+</body>
+</html>
